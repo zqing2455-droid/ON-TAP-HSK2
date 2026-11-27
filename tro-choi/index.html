@@ -186,7 +186,7 @@ function known(key){
 /* File trò chơi nặng vì có ảnh — chỉ xin vài KB đầu để đọc thẻ <meta name="tc-…">. */
 async function readSet(n){
   const file='bai-'+pad(n)+'.html';
-  let r; try{ r=await fetch(file,{cache:'no-cache',headers:{Range:'bytes=0-4095'}}); }catch(e){ return null; }
+  let r; try{ r=await fetch(file+'?tc=meta',{cache:'no-store',headers:{Range:'bytes=0-4095'}}); }catch(e){ return null; }   /* no-store + ?tc=meta: không cho trình duyệt lưu phần cụt 4 KB, kẻo mở bài bị trắng */
   if(!r.ok) return null;
   const html=await r.text();
   const tag=k=>(html.match(new RegExp('<meta\\s+name="tc-'+k+'"\\s+content="([^"]*)"'))||[])[1];
